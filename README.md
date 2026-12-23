@@ -1,6 +1,6 @@
 # dsh-pollinations-image
 
-给 DeepSeek Harness (DSH) 用的 Cordis 插件：把 Hermes 的 `pollinations-image` 技能与 `scripts/dewatermark.py` 移植成 Node 版。
+给 DeepSeek Harness (DSH) 用的 Cordis 插件。
 
 - 工具名：`pollinations_draw_image`
 - 上游：`GET https://image.pollinations.ai/prompt/<encoded>?width=&height=&model=&seed=`（Classic 免费端，免 key、免登录、不拦提示词；当前模型列表只有 `sana`）
