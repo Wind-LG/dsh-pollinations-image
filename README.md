@@ -1,6 +1,6 @@
 # dsh-pollinations-image
 
-给 DeepSeek Harness (DSH) 用的 Cordis 插件。
+给 DeepSeek Harness (DSH) 用的 Cordis 插件：把 Hermes 的 `pollinations-image` 技能与 `scripts/dewatermark.py` 移植成 Node 版。
 
 - 工具名：`pollinations_draw_image`
 - 上游：`GET https://image.pollinations.ai/prompt/<encoded>?width=&height=&model=&seed=`（Classic 免费端，免 key、免登录、不拦提示词；当前模型列表只有 `sana`）
@@ -8,13 +8,27 @@
 - 落盘：`~/.dsh/pollinations-images/pollinations_<ts>_<hash>.jpg`（原图）与 `..._clean.jpg`（无水印），返回 `path` + `url` + 裁剪测量值。
 - 依赖：`sharp`（DSH desktop profile 自带，零新增包依赖）。
 
-## 安装到 desktop profile
+## 安装
+
+**首选：DSH 设置面板 → 插件**，按源码仓库或 npm 包名安装。
+
+**手动安装到本地 profile**（`desktop` profile 由 Electron 独占，`dsh plugin --profile desktop add ...` 会被 CLI 直接拒绝：`profile "desktop" is managed exclusively by the Electron application`）：
+
+用 DSH 自带的 pnpm 11（不要用全局 pnpm 10，store 版本不同会报 `ERR_PNPM_UNEXPECTED_STORE`）：
 
 ```sh
-dsh plugin --profile desktop add file:C:/Users/20603/.dsh/dsh-pollinations-image
+cd ~/.dsh/profiles/desktop
+node "<DSH 安装目录>/resources/runtime/primary-runtime/dependencies/pnpm/bin/pnpm.cjs" add file:<插件目录>
 ```
 
-在 `C:\Users\20603\.dsh\profiles\desktop\cordis.patch.yml` 末尾追加：
+例如 Windows 上 DSH 装在 `D:\dsh`、插件源码在 `C:\Users\<user>\.dsh\dsh-pollinations-image` 时：
+
+```sh
+cd C:\Users\<user>\.dsh\profiles\desktop
+node "D:\dsh\resources\runtime\primary-runtime\dependencies\pnpm\bin\pnpm.cjs" add file:C:/Users/<user>/.dsh/dsh-pollinations-image
+```
+
+然后在 `C:\Users\<user>\.dsh\profiles\desktop\cordis.patch.yml` 末尾追加：
 
 ```yaml
 - insert:
@@ -22,7 +36,9 @@ dsh plugin --profile desktop add file:C:/Users/20603/.dsh/dsh-pollinations-image
       name: dsh-pollinations-image
 ```
 
-重启 DSH 进程后生效。
+重启 DSH 主进程后生效（HMR 可能自动应用 patch，但对话里出现工具以重启为准）。
+
+> `file:` 依赖是复制式安装：改完插件源码后，`pnpm install` / `pnpm add` / `--force` 都可能仍用旧副本，需要 `pnpm remove dsh-pollinations-image` 再 `pnpm add file:<插件目录>` 才会刷新。
 
 ## 参数
 
@@ -34,9 +50,9 @@ dsh plugin --profile desktop add file:C:/Users/20603/.dsh/dsh-pollinations-image
 | `seed` | 可选，固定后可复现 |
 | `count` | 1–3，默认 1，串行请求 |
 | `strip_watermark` | 默认 `true` |
-| `crop_pixels` | 手动保留顶部 N 像素，覆盖自动检测 |
+| `crop_pixels` | 手动保留顶部多少像素，覆盖自动检测 |
 | `pad` | 模板匹配时水印上方多留像素，默认 4 |
-| `keep_size` | 裁剪后缩放回原宽高，默认 `false` |
+| `keep_size` | 裁剪后是否缩放回原宽高，默认 `false` |
 | `out_dir` | 输出目录，默认 `~/.dsh/pollinations-images` |
 
 ## 已知限制
