@@ -1,0 +1,43 @@
+{
+  "name": "dsh-pollinations-image",
+  "version": "0.1.1",
+  "description": "DeepSeek Harness 插件：Pollinations Classic 免 key 文生图 + 自动裁掉 pollinations.ai 水印（Node 移植自 Hermes pollinations-image 技能）",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib",
+    "assets",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "pollinations",
+    "image-generation",
+    "dewatermark"
+  ],
+  "license": "MIT",
+  "author": "Wind-LG",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wind-LG/dsh-pollinations-image.git"
+  },
+  "homepage": "https://github.com/Wind-LG/dsh-pollinations-image#readme",
+  "bugs": {
+    "url": "https://github.com/Wind-LG/dsh-pollinations-image/issues"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
